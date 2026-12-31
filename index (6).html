@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<title>Workout App</title>
+<meta name="claude:search" content="A mobile workout tracker with an editable exercise library, push/pull/legs style workouts built on the go or saved as templates, set-by-set weight and rep logging with drop sets, cardio logging, saved workouts and meals, a daily calories, protein, carbs and fiber tracker with goal progress bars, and a body weight graph. Dark blue gym log style.">
+<style>
+:root{--bg:#0d0f14;--card:#171a21;--line:#232733;--tx:#f2f4f8;--mut:#8a91a3;--ac:#4169e1;--ac2:#7b9bff;--warn:#ffb020;--bad:#ff6b6b;--in:#222632;--fill:#2a3f8f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f4f8;--card:#fff;--line:#e2e5ec;--tx:#14161c;--mut:#667085;--ac2:#3355c8;--in:#e9ecf3;--fill:#4169e1;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0d0f14;--card:#171a21;--line:#232733;--tx:#f2f4f8;--mut:#8a91a3;--ac2:#7b9bff;--in:#222632;--fill:#2a3f8f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;touch-action:manipulation}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:24px}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:.12em;font-size:13px}
+main{padding:12px 14px;max-width:560px;margin:auto}
+button,input{font-family:inherit;touch-action:manipulation}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:13px}.up{color:var(--ac2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip,.sm,.wt,.pri{border:0;background:var(--card);color:var(--tx);border-radius:10px;padding:9px 12px;font-size:14px}
+.chip.on,.pri{background:var(--ac);color:#fff;font-weight:700}.pri{width:100%;padding:14px;font-size:16px;margin-top:8px}
+.sm{background:var(--in)}.wt{color:var(--ac2);font-weight:700;padding:0}
+.sr{display:grid;grid-template-columns:26px 1fr 14px 1fr 44px;gap:6px;align-items:center;margin:6px 0}
+.sr.v{grid-template-columns:26px 1fr}
+.sr input,.f input,.tg{background:var(--in);color:var(--tx);border:0;border-radius:10px;text-align:center}
+.sr input{width:100%;min-width:0;padding:12px 0;font-size:18px}
+.sr input::placeholder{color:var(--mut);opacity:.6;font-weight:400}
+.sr input:not(:placeholder-shown){background:var(--fill);color:#fff;font-weight:700}
+.sr.dr input{outline:2px solid var(--warn);outline-offset:-2px}
+.sr.hd{font-size:10px;color:var(--mut);text-align:center;margin:8px 0 0;letter-spacing:.08em}
+.sn,.x{color:var(--mut);text-align:center;font-size:13px}
+.dp{min-height:46px;border:0;background:var(--in);color:var(--warn);border-radius:10px;font-size:18px}.dp.on{background:var(--warn);color:#1a1000}
+nav{display:flex;gap:4px;margin-top:8px}nav button{flex:1;background:var(--card);border:0;color:var(--mut);border-radius:10px;padding:9px 0;font-size:12px}nav button.on{background:var(--ac);color:#fff;font-weight:700}
+.f{display:flex;gap:8px;margin:8px 0}.f input{flex:1;min-width:0;padding:10px;font-size:16px;text-align:left}
+.tg{width:44px;padding:8px 0;font-size:16px}
+.bar{height:10px;background:var(--in);border-radius:5px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:24px;font-weight:800;color:var(--ac2)}
+.pl{padding:8px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:6px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}td:first-child,th:first-child{text-align:left}tr.now td{font-weight:700}
+.sr.c{grid-template-columns:26px 1fr 14px 1fr}
+select{flex:1;background:var(--in);color:var(--tx);border:0;border-radius:10px;padding:10px;font-size:16px}
+.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--ac2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.dt{fill:var(--ac2)}.lb{fill:var(--mut);font-size:10px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.st div{background:var(--in);border-radius:10px;padding:8px;text-align:center}.st b{display:block;font-size:18px}
+html,body,button,input,label{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
+textarea{width:100%;height:140px;background:var(--in);color:var(--tx);border:0;border-radius:10px;padding:10px;font-size:16px}
+#t{position:fixed;left:14px;right:14px;bottom:20px;background:var(--ac);color:#fff;padding:12px;border-radius:12px;font-weight:600;display:none;z-index:9}
+</style></head><body>
+<header><b>WORKOUT</b><nav id="nv"></nav></header>
+<main id="v"></main><div id="t"></div>
+<script>
+const KEY='workout_app_v1',$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const sh=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const r1=n=>Math.round(n*10)/10,esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEED='Barbell Bench Press|Chest|5;Incline Dumbbell Press|Chest|5;Dumbbell Bench Press|Chest|5;Pec Deck|Chest|5;Cable Fly|Chest|2.5;Push-ups|Chest|0;Dips|Chest|0;Lat Pulldown|Back|5;Pull-ups|Back|0;Barbell Row|Back|5;Chest Supported Row|Back|5;Seated Cable Row|Back|5;Face Pull|Rear delts|2.5;Reverse Pec Deck|Rear delts|5;Shoulder Press|Shoulders|5;Lateral Raises|Shoulders|2.5;Barbell Curl|Biceps|2.5;Dumbbell Curl|Biceps|2.5;Hammer Curl|Biceps|2.5;Tricep Pushdown|Triceps|5;Skull Crushers|Triceps|2.5;Overhead Tricep Extension|Triceps|2.5;Back Squat|Quads|5;Leg Press|Quads|10;Leg Extension|Quads|5;Walking Lunges|Quads|5;Romanian Deadlift|Hamstrings|5;Seated Leg Curl|Hamstrings|5;Hip Thrust|Glutes|10;Calf Raises|Calves|5;Hanging Leg Raise|Abs|0;Crunches|Abs|0;Plank Reps|Abs|0';
+function def(){return{lib:SEED.split(';').map((s,i)=>{const[n,m,c]=s.split('|');return{id:'e'+i,n,m,bw:c==0,w:0,st:0,inc:+c}}),tpl:{},cur:null,log:[],nut:{g:{c:2500,p:150,f:30},d:{}},nid:100}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.lib)S=def();
+const CARDIO=['Stairmaster','Treadmill','Stationary Bike','Rowing Machine','Elliptical','Outdoor Run'];
+S.meals=S.meals||[];S.weights=S.weights||[];S.nut=S.nut||def().nut;S.nut.g.b=S.nut.g.b||250;
+if(!S.lib.some(e=>e.cd))CARDIO.forEach((n,i)=>S.lib.push({id:'c'+i+'x',n,m:'Cardio',bw:false,cd:true,w:0,st:0,inc:0}));
+if(!S.m2){S.lib.forEach(e=>{if(!e.bw&&!e.cd)e.inc=5});S.m2=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const TYPES=['Push','Pull','Legs','Upper','Lower','Full body'],MG=['Chest','Back','Shoulders','Rear delts','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs','Cardio'];
+let tab='train',pick=false,cx=false,hx='';
+const L=id=>S.lib.find(x=>x.id==id);
+function toast(m){const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+function lastOf(id){for(let i=S.log.length-1;i>=0;i--){const x=S.log[i].ex[id];if(x)return fe(id,x)}return''}
+function fe(id,x){const b=L(id)&&L(id).bw;if(L(id)&&L(id).cd)return x.map(t=>'Lv '+t.w+' · '+t.r+' min').join(', ');return x.map(t=>(b?'':t.w+'×')+t.r+(t.dr?' ↓'+(b?'':t.dw+'×')+t.dr:'')).join(', ')}
+/* ---- train ---- */
+function start(k){k=(k||'').trim();if(!k){toast('Name your workout first');return}S.cur={k,items:(S.tpl[k]||[]).map(x=>({...x})),sets:{}};cx=false;save();go()}
+const sv=(id,i,k,v)=>{const a=S.cur.sets[id]=S.cur.sets[id]||[];(a[i]=a[i]||{})[k]=v===''?null:+v;save()};
+function tg(id,i){const a=S.cur.sets[id]=S.cur.sets[id]||[],t=(a[i]=a[i]||{});t.o=!t.o;if(!t.o){t.dw=null;t.dr=null}save();go()}
+function hit(id){const it=S.cur.items.find(x=>x.id==id),a=S.cur.sets[id]=S.cur.sets[id]||[];for(let i=0;i<it.s;i++)(a[i]=a[i]||{}).r=it.hi;save();go()}
+function chg(id,k,v){const it=S.cur.items.find(x=>x.id==id);it[k]=Math.max(1,+v||1);if(it.lo>it.hi)it.lo=it.hi;save();go()}
+function addSet(id,n){const it=S.cur.items.find(x=>x.id==id);it.s=Math.max(1,it.s+n);save();go()}
+function addEx(id){if(!S.cur.items.some(x=>x.id==id))S.cur.items.push({id,s:L(id).cd?1:3,lo:8,hi:12});pick=false;save();go()}
+function rmEx(id){S.cur.items=S.cur.items.filter(x=>x.id!=id);delete S.cur.sets[id];save();go()}
+function saveTpl(){S.tpl[S.cur.k]=S.cur.items.map(x=>({id:x.id,s:x.s,lo:x.lo,hi:x.hi}));save();toast('Saved “'+S.cur.k+'” as a template');go()}
+function cancel(){if(cx){S.cur=null;cx=false;save();go()}else{cx=true;go();setTimeout(()=>{if(cx){cx=false;go()}},4000)}}
+function fin(){const c=S.cur,ex={},bump=[];
+c.items.forEach(it=>{const e=L(it.id),a=c.sets[it.id]||[];if(!a.some(t=>t&&(t.r||t.dr)))return;if(e.cd){const q=Array.from({length:it.s},(_,i)=>({w:(a[i]||{}).w||0,r:(a[i]||{}).r||0})).filter(t=>t.r);if(q.length)ex[it.id]=q;return}let pw=0;
+const q=Array.from({length:it.s},(_,i)=>{const t=a[i]||{},o={w:e.bw?0:(t.w!=null?t.w:(e.w||pw)),r:t.r||0};pw=o.w;if(t.o&&t.dr){o.dw=t.dw||0;o.dr=t.dr}return o});ex[it.id]=q;if(e.bw)return;
+if(!e.w){const ws=q.map(t=>t.w).filter(x=>x>0);if(ws.length)e.w=e.st=Math.min(...ws);return}
+if(q.every(t=>t.r>=it.hi&&t.w>=e.w)){e.w=r1(Math.min(...q.map(t=>t.w))+e.inc);bump.push(e.n+' to '+e.w+' lb')}});
+if(!Object.keys(ex).length){toast('Log at least one set first');return}
+S.log.push({d:today(),k:c.k,ex});S.cur=null;save();window.scrollTo(0,0);toast(bump.length?'Target hit: '+bump.join(', '):'Workout saved');go()}
+function pl(){const q=($('#pq')||{value:''}).value.toLowerCase(),on=S.cur.items.map(x=>x.id);
+$('#pl').innerHTML=MG.map(m=>{const r=S.lib.filter(e=>e.m==m&&e.n.toLowerCase().includes(q)&&!on.includes(e.id));return r.length?`<div class="mut" style="margin-top:8px">${m}</div>`+r.map(e=>`<div class="row pl" onclick="addEx('${e.id}')"><span>${esc(e.n)}</span><span class="wt">+ Add</span></div>`).join(''):''}).join('')||'<div class="mut">No match. Add it in the Library tab.</div>'}
+function vTrain(){
+if(!S.cur)return vHome()+`<div class="card"><b>Or just start one now</b><div class="mut">Tap a type to begin. A ✓ means you saved a template for it, which loads automatically. Otherwise start empty and add exercises as you go.</div><div class="chips">${TYPES.map(k=>`<button class="chip" onclick="start('${esc(k).replace(/'/g,'’')}')">${esc(k)}${S.tpl[k]?' ✓':''}</button>`).join('')}</div><div class="f"><input id="cn" placeholder="Custom name (e.g. Arms)"><button class="sm" onclick="start($('#cn').value)">Start</button></div></div>`;
+const c=S.cur;let h=`<div class="row"><b style="font-size:18px">${esc(c.k)}</b><span class="mut">${c.plan?'Building · ':''}${c.items.length} exercises</span></div>`;
+h+=c.items.map(it=>{const e=L(it.id);if(!e)return'';if(c.plan)return pCard(it,e);const a=c.sets[it.id]||[],l=lastOf(it.id),v=e.bw,cl=v?'sr v':'sr';if(e.cd)return cCard(it,e,a,l);
+let rows=`<div class="${cl} hd"><span></span>${v?'':'<span>LB</span><span></span>'}<span>REPS</span>${v?'':'<span>DROP</span>'}</div>`;
+for(let i=0;i<it.s;i++){const t=a[i]||{};
+rows+=`<div class="${cl}"><span class="sn">${i+1}</span>${v?'':`<input type="number" inputmode="decimal" placeholder="${e.w||'lb'}" value="${t.w!=null?t.w:''}" oninput="sv('${it.id}',${i},'w',this.value)"><span class="x">×</span>`}<input type="number" inputmode="numeric" placeholder="${it.hi}" value="${t.r!=null?t.r:''}" oninput="sv('${it.id}',${i},'r',this.value)">${v?'':`<button class="dp ${t.o?'on':''}" onclick="tg('${it.id}',${i})">${t.o?'✕':'↓'}</button>`}</div>`;
+if(t.o&&!v)rows+=`<div class="sr dr"><span class="sn">↳</span><input type="number" inputmode="decimal" placeholder="drop lb" value="${t.dw!=null?t.dw:''}" oninput="sv('${it.id}',${i},'dw',this.value)"><span class="x">×</span><input type="number" inputmode="numeric" placeholder="reps" value="${t.dr!=null?t.dr:''}" oninput="sv('${it.id}',${i},'dr',this.value)"><span></span></div>`}
+return `<div class="card"><div class="row"><div><b>${esc(e.n)}</b><div class="mut">${esc(e.m)}</div></div><span class="wt">${v?'Bodyweight':(e.w?e.w+' lb':'Set weight')}</span></div>
+<div class="row" style="margin-top:6px"><span class="mut">Sets × reps${l?' · last '+l:''}</span><span><input class="tg" type="number" value="${it.s}" onchange="chg('${it.id}','s',this.value)"> × <input class="tg" type="number" value="${it.lo}" onchange="chg('${it.id}','lo',this.value)">-<input class="tg" type="number" value="${it.hi}" onchange="chg('${it.id}','hi',this.value)"></span></div>${rows}
+<div class="row" style="margin-top:8px"><button class="sm" onclick="rmEx('${it.id}')">Remove</button><span><button class="sm" onclick="addSet('${it.id}',1)">+ Set</button> <button class="sm" onclick="hit('${it.id}')">All sets hit</button></span></div></div>`}).join('');
+if(pick)h+=`<div class="card"><div class="row"><b>Pick from library</b><button class="sm" onclick="pick=false;go()">Close</button></div><div class="f"><input id="pq" placeholder="Search exercises" oninput="pl()"></div><div id="pl"></div></div>`;
+else h+=`<button class="pri" style="background:var(--card);color:var(--ac2)" onclick="pick=true;go()">+ Add exercise from library</button>`;
+h+=`<div class="row" style="margin-top:8px">${c.plan?'<span></span>':'<button class="sm" onclick="saveTpl()">Save as template</button>'}<button class="sm" style="${cx?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="cancel()">${cx?'Tap again to discard':'Discard'}</button></div>${c.plan?'<button class="pri" onclick="savePlan()">Save workout</button>':'<button class="pri" onclick="fin()">Finish workout</button>'}`;return h}
+/* ---- library ---- */
+function addLib(){const n=$('#ln').value.trim(),t=$('#lt').value,m=$('#lm').value.trim()||(t=='c'?'Cardio':'Other');if(!n){toast('Enter a name');return}
+S.lib.push({id:'e'+(S.nid++),n,m,bw:t=='b',cd:t=='c',w:0,st:0,inc:t=='w'?5:0});save();toast('Added '+n);go()}
+function setW(id,k,v){const e=L(id);e[k]=parseFloat(v)||0;if(k=='w'&&!e.st)e.st=e.w;save()}
+function delLib(id){if(cx==id){S.lib=S.lib.filter(x=>x.id!=id);cx=false;save();go()}else{cx=id;go();setTimeout(()=>{if(cx==id){cx=false;go()}},3000)}}
+function vLib(){let h=`<div class="card"><b>Add an exercise</b><div class="f"><input id="ln" placeholder="Name"><input id="lm" placeholder="Muscle" list="mg"></div><datalist id="mg">${MG.map(m=>`<option value="${m}">`).join('')}</datalist><div class="f"><select id="lt"><option value="w">Weights</option><option value="b">Bodyweight (reps only)</option><option value="c">Cardio (level + minutes)</option></select></div><button class="pri" onclick="addLib()">Add to library</button></div><div class="mut">Set each lift’s working weight and the bump added when you hit the top of the rep range on every set.</div>`;
+const ms=[...new Set(S.lib.map(e=>e.m))].sort((a,b)=>(MG.indexOf(a)+99)%99-(MG.indexOf(b)+99)%99);
+return h+ms.map(m=>`<div class="card"><b>${esc(m)}</b>`+S.lib.filter(e=>e.m==m).map(e=>`<div class="pl"><div class="row"><span>${esc(e.n)}</span><button class="sm" style="${cx==e.id?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="delLib('${e.id}')">${cx==e.id?'Tap again':'Delete'}</button></div>${e.bw||e.cd?'<div class="mut">'+(e.cd?'Cardio, you log level and minutes':'Bodyweight, reps only')+'</div>':`<div class="f"><input type="number" inputmode="decimal" placeholder="Working lb" value="${e.w||''}" onchange="setW('${e.id}','w',this.value)"><input type="number" inputmode="decimal" placeholder="Bump" value="${e.inc}" onchange="setW('${e.id}','inc',this.value)"></div>`}</div>`).join('')+'</div>').join('')}
+/* ---- nutrition ---- */
+const ND=()=>{const d=S.nut.d[today()]||(S.nut.d[today()]={c:0,p:0,b:0,f:0});if(d.b==null)d.b=0;return d};
+function nAdd(k){const el=$('#n_'+k),v=parseFloat(el.value);if(!v)return;ND()[k]=Math.max(0,r1(ND()[k]+v));save();go()}
+function nGoal(k,v){S.nut.g[k]=parseFloat(v)||0;save();go()}
+function vNut(){const d=ND(),g=S.nut.g,M=[['c','Calories','kcal'],['p','Protein','g'],['b','Carbs','g'],['f','Fiber','g']];
+return `<div class="mut">Today, ${sh(today())} · totals reset each day automatically</div>`+M.map(([k,n,u])=>{const pc=g[k]?Math.min(100,Math.round(d[k]/g[k]*100)):0,left=r1(g[k]-d[k]);
+return `<div class="card"><div class="row"><b>${n}</b><span class="mut">goal <input class="tg" style="width:64px" type="number" inputmode="decimal" value="${g[k]}" onchange="nGoal('${k}',this.value)"> ${u}</span></div><div class="row" style="margin-top:6px"><span class="big">${d[k]} <span class="mut">${u}</span></span><span class="mut">${g[k]?(left>=0?left+' left':'<span class="up">'+Math.abs(left)+' over</span>'):'no goal'}</span></div><div class="bar"><i style="width:${pc}%"></i></div><div class="f"><input id="n_${k}" type="number" inputmode="decimal" placeholder="Add ${u} (negative to subtract)"><button class="sm" onclick="nAdd('${k}')">Add</button></div></div>`}).join('')+vMeals()+nHist()}
+function nHist(){const g=S.nut.g,rows=[];let n=0,sc=0,sp=0,sf=0,sb=0;
+for(let i=0;i<7;i++){const dt=new Date();dt.setDate(dt.getDate()-i);const k=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()),d=S.nut.d[k];
+if(d&&(d.c||d.p||d.f||d.b)){n++;sc+=d.c;sp+=d.p;sf+=d.f;sb+=d.b||0}
+rows.push(`<tr class="${i?'':'now'}"><td>${i?sh(k):'Today'}</td>${d?['c','p','b','f'].map(m=>`<td class="${g[m]&&d[m]>=g[m]?'up':''}">${d[m]||0}</td>`).join(''):'<td>·</td><td>·</td><td>·</td><td>·</td>'}</tr>`)}
+return `<div class="card"><b>Last 7 days</b><table><tr><th>Day</th><th>Cal</th><th>Protein</th><th>Carbs</th><th>Fiber</th></tr>${rows.join('')}</table><div class="mut" style="margin-top:8px">Blue means you hit or passed that goal.${n?' Average on logged days: '+Math.round(sc/n)+' kcal · '+Math.round(sp/n)+' g protein · '+Math.round(sb/n)+' g carbs · '+Math.round(sf/n)+' g fiber.':''}</div></div>`}
+/* ---- saved workouts ---- */
+function vHome(){const ks=Object.keys(S.tpl);return `<div class="card"><b>My workouts</b><div class="mut">Build a workout from your library once, then start it any day.</div>${ks.map((k,i)=>`<div class="pl"><div class="row"><div><b>${esc(k)}</b><div class="mut">${S.tpl[k].length} exercises</div></div><span style="display:flex;gap:6px"><button class="sm" style="color:var(--ac2);font-weight:700" onclick="tp('s',${i})">Start</button><button class="sm" onclick="tp('e',${i})">Edit</button><button class="sm" style="${cx==='t'+i?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="tp('d',${i})">${cx==='t'+i?'Sure?':'✕'}</button></span></div></div>`).join('')}<div class="f"><input id="pn" placeholder="New workout name (e.g. Push A)"><button class="sm" onclick="plan($('#pn').value)">Build</button></div></div>`}
+function tp(a,i){const k=Object.keys(S.tpl)[i];if(a=='s')start(k);else if(a=='e')plan(k);else if(cx==='t'+i){delete S.tpl[k];cx=false;save();go()}else{cx='t'+i;go();setTimeout(()=>{if(cx==='t'+i){cx=false;go()}},3000)}}
+function plan(k){k=(k||'').trim();if(!k){toast('Name your workout first');return}S.cur={k,items:(S.tpl[k]||[]).map(x=>({...x})),sets:{},plan:true};pick=true;cx=false;save();go()}
+function savePlan(){if(!S.cur.items.length){toast('Add at least one exercise');return}S.tpl[S.cur.k]=S.cur.items.map(x=>({id:x.id,s:x.s,lo:x.lo,hi:x.hi}));toast('Saved “'+S.cur.k+'”');S.cur=null;pick=false;save();go()}
+const tgIn=it=>`<input class="tg" type="number" value="${it.s}" onchange="chg('${it.id}','s',this.value)"> × <input class="tg" type="number" value="${it.lo}" onchange="chg('${it.id}','lo',this.value)">-<input class="tg" type="number" value="${it.hi}" onchange="chg('${it.id}','hi',this.value)">`;
+function pCard(it,e){return `<div class="card"><div class="row"><div><b>${esc(e.n)}</b><div class="mut">${esc(e.m)}</div></div><button class="sm" onclick="rmEx('${it.id}')">Remove</button></div>${e.cd?'<div class="mut" style="margin-top:6px">Cardio: you log level and minutes when you train.</div>':`<div class="row" style="margin-top:6px"><span class="mut">Sets × reps</span><span>${tgIn(it)}</span></div>`}</div>`}
+function cCard(it,e,a,l){let rows=`<div class="sr c hd"><span></span><span>LEVEL</span><span></span><span>MIN</span></div>`;for(let i=0;i<it.s;i++){const t=a[i]||{};rows+=`<div class="sr c"><span class="sn">${i+1}</span><input type="number" inputmode="decimal" placeholder="level" value="${t.w!=null?t.w:''}" oninput="sv('${it.id}',${i},'w',this.value)"><span class="x">·</span><input type="number" inputmode="decimal" placeholder="min" value="${t.r!=null?t.r:''}" oninput="sv('${it.id}',${i},'r',this.value)"></div>`}
+return `<div class="card"><div><b>${esc(e.n)}</b><div class="mut">Cardio${l?' · last '+l:''}</div></div>${rows}<div class="row" style="margin-top:8px"><button class="sm" onclick="rmEx('${it.id}')">Remove</button><button class="sm" onclick="addSet('${it.id}',1)">+ Interval</button></div></div>`}
+/* ---- meals ---- */
+const mv=s=>parseFloat($(s).value)||0;
+function lg(m){const d=ND();['c','p','b','f'].forEach(k=>d[k]=r1(d[k]+(m[k]||0)))}
+function mSave(log){const n=$('#mn').value.trim();if(!n){toast('Name the meal first');return}const m={n,c:mv('#mc'),p:mv('#mp'),b:mv('#mb'),f:mv('#mf')};S.meals.push(m);if(log)lg(m);save();toast(log?'Saved and logged':'Meal saved');go()}
+function mLog(i){lg(S.meals[i]);save();toast('Logged '+S.meals[i].n);go()}
+function mDel(i){if(cx==='m'+i){S.meals.splice(i,1);cx=false;save();go()}else{cx='m'+i;go();setTimeout(()=>{if(cx==='m'+i){cx=false;go()}},3000)}}
+function vMeals(){return `<div class="card"><b>Saved meals</b><div class="mut">Save a meal once, then log it again with one tap.</div><div class="f"><input id="mn" placeholder="Meal name (e.g. Chicken rice bowl)"></div><div class="f"><input id="mc" type="number" inputmode="decimal" placeholder="Cal"><input id="mp" type="number" inputmode="decimal" placeholder="Prot"><input id="mb" type="number" inputmode="decimal" placeholder="Carbs"><input id="mf" type="number" inputmode="decimal" placeholder="Fiber"></div><div class="f"><button class="sm" style="flex:1" onclick="mSave(0)">Save meal</button><button class="sm" style="flex:1" onclick="mSave(1)">Save and log</button></div>${S.meals.map((m,i)=>`<div class="pl"><div class="row"><div><b>${esc(m.n)}</b><div class="mut">${m.c} kcal · P ${m.p} · C ${m.b} · F ${m.f}</div></div><span style="display:flex;gap:6px"><button class="sm" style="color:var(--ac2);font-weight:700" onclick="mLog(${i})">Log</button><button class="sm" style="${cx==='m'+i?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="mDel(${i})">${cx==='m'+i?'Sure?':'✕'}</button></span></div></div>`).join('')}</div>`}
+/* ---- weight ---- */
+let wr=90;
+function wLog(){const v=parseFloat($('#wv').value);if(!v){toast('Enter your weight');return}const d=today(),x=S.weights.find(e=>e.d==d);if(x)x.w=v;else S.weights.push({d,w:v});S.weights.sort((a,b)=>a.d<b.d?-1:1);save();toast('Logged '+v+' lb');go()}
+function wDel(i){if(cx==='w'+i){S.weights.splice(i,1);cx=false;save();go()}else{cx='w'+i;go();setTimeout(()=>{if(cx==='w'+i){cx=false;go()}},3000)}}
+function vW(){const W=S.weights,td=W.find(e=>e.d==today());let pts=W;
+if(wr){const c=new Date();c.setDate(c.getDate()-wr);const ck=c.getFullYear()+'-'+pad(c.getMonth()+1)+'-'+pad(c.getDate());pts=W.filter(e=>e.d>=ck)}
+let g='<div class="mut" style="margin:14px 0">No weigh-ins in this range yet.</div>';
+if(pts.length){const X0=34,X1=308,Y0=12,Y1=152,t=e=>new Date(e.d+'T12:00:00').getTime(),a=t(pts[0]),b=t(pts[pts.length-1]),ws=pts.map(e=>e.w),lo=Math.floor(Math.min(...ws)-1),hi=Math.ceil(Math.max(...ws)+1);
+const x=e=>pts.length==1||a==b?(X0+X1)/2:X0+(t(e)-a)/(b-a)*(X1-X0),y=v=>Y1-(v-lo)/(hi-lo)*(Y1-Y0);
+g=`<svg viewBox="0 0 320 175" style="width:100%;display:block;margin-top:8px">${[lo,(lo+hi)/2,hi].map(v=>`<line class="gl" x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}"/><text class="lb" x="${X0-4}" y="${y(v)+3}" text-anchor="end">${r1(v)}</text>`).join('')}<polyline class="ln" points="${pts.map(e=>x(e)+','+y(e.w)).join(' ')}"/>${pts.map(e=>`<circle class="dt" cx="${x(e)}" cy="${y(e.w)}" r="3.5"/>`).join('')}<text class="lb" x="${X0}" y="170">${sh(pts[0].d)}</text><text class="lb" x="${X1}" y="170" text-anchor="end">${sh(pts[pts.length-1].d)}</text></svg>`}
+const f=W[0],l=W[W.length-1],df=f?r1(l.w-f.w):0;
+return `<div class="card"><b>Today’s weight</b><div class="f"><input id="wv" type="number" inputmode="decimal" placeholder="lb" value="${td?td.w:''}"><button class="sm" onclick="wLog()">${td?'Update':'Log'}</button></div></div>
+${W.length?`<div class="st"><div><span class="mut">Start</span><b>${f.w}</b></div><div><span class="mut">Now</span><b>${l.w}</b></div><div><span class="mut">Change</span><b class="up">${df>0?'+':''}${df}</b></div></div>`:''}
+<div class="card"><div class="chips" style="margin:0">${[[30,'30 days'],[90,'90 days'],[0,'All']].map(([n,t])=>`<button class="chip ${wr==n?'on':''}" onclick="wr=${n};go()">${t}</button>`).join('')}</div>${g}</div>
+${W.length?`<div class="card"><b>Recent weigh-ins</b>${W.map((e,i)=>[e,i]).reverse().slice(0,14).map(([e,i])=>`<div class="row pl"><span>${sh(e.d)}</span><span><b>${e.w} lb</b> <button class="sm" style="${cx==='w'+i?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="wDel(${i})">${cx==='w'+i?'Sure?':'✕'}</button></span></div>`).join('')}</div>`:''}`}
+/* ---- history ---- */
+function im(){try{const o=JSON.parse($('#dt').value);if(!o.lib||!o.log)throw 0;S=o;save();toast('Imported');go()}catch(e){toast('That does not look like a backup')}}
+function bk(){const t=$('#dt');t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Backup copied'),()=>toast('Select all and copy'))}catch(e){toast('Select all and copy')}}
+function delLog(i){if(cx==='l'+i){S.log.splice(i,1);cx=false;save();go()}else{cx='l'+i;go();setTimeout(()=>{if(cx==='l'+i){cx=false;go()}},3000)}}
+function vHist(){let h=S.log.length?S.log.map((l,i)=>[l,i]).reverse().map(([l,i])=>`<div class="card"><div class="row"><b>${esc(l.k)}</b><span style="display:flex;gap:6px;align-items:center"><span class="mut">${sh(l.d)}</span><button class="sm" style="${cx==='l'+i?'background:var(--bad);color:#fff':'color:var(--bad)'}" onclick="delLog(${i})">${cx==='l'+i?'Tap again':'Delete'}</button></span></div>${Object.keys(l.ex).map(id=>`<div class="mut">${L(id)?esc(L(id).n):'Removed exercise'}: ${fe(id,l.ex[id])}</div>`).join('')}</div>`).join(''):'<div class="card mut">No workouts logged yet.</div>';
+return h+`<div class="card"><b>Backup</b><div class="mut">Backup copies everything. Paste a backup into the box and tap Import to restore.</div><textarea id="dt" placeholder="Backup text appears here"></textarea><div class="f"><button class="sm" style="flex:1" onclick="bk()">Backup</button><button class="sm" style="flex:1" onclick="im()">Import</button></div></div>`}
+function go(t){if(t){tab=t;cx=false;window.scrollTo(0,0)}
+$('#nv').innerHTML=[['train','Train'],['lib','Library'],['nut','Nutrition'],['w','Weight'],['h','History']].map(a=>`<button class="${tab==a[0]?'on':''}" onclick="go('${a[0]}')">${a[1]}</button>`).join('');
+$('#v').innerHTML={train:vTrain,lib:vLib,nut:vNut,w:vW,h:vHist}[tab]();if(tab=='train'&&S.cur&&pick)pl()}
+go();
+let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<350&&!e.target.closest('input,textarea,button,label,summary'))e.preventDefault();lt=n},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#0d0f14';x.fillRect(0,0,180,180);x.fillStyle='#4169e1';x.fillRect(30,82,120,16);x.fillRect(22,56,16,68);x.fillRect(142,56,16,68);x.fillRect(8,70,14,40);x.fillRect(158,70,14,40);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}
+</script></body></html>
